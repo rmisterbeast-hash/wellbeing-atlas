@@ -27,6 +27,8 @@ h3{font-size:1.25rem;font-weight:800}
 p{margin:.2em 0 1.15em}
 p:last-child{margin-bottom:0}
 .container{width:min(calc(100% - 28px),1180px);margin:0 auto}
+/* На главной прокручивается область SVG-карты, а не весь документ. */
+main:has(.world-map-section){overflow-x:clip}
 main .container{overflow-wrap:anywhere}
 .ranking li a{min-width:0}
 .ranking li strong{flex-shrink:0}

@@ -360,8 +360,9 @@ test('Сетки шести страниц при ширине 320, 768 и 1280 
   test.setTimeout(95000);
   const routes = ['index.html','countries.html','country.html?name=Finland','compare.html','factors.html','about.html'];
   for (const route of routes) {
-    const response=await page.goto(base+route,{waitUntil:'domcontentloaded'});
+    const response=await page.goto(base+route,{waitUntil:'load'});
     expect(response.status()).toBe(200);
+    if (route === 'index.html') await expect(page.locator('#ranking-top li')).toHaveCount(5);
     if (route.startsWith('country.')) {
       const description=page.locator('#country-description');
       await expect(description).toContainText('Финляндия');
@@ -380,20 +381,24 @@ test('Сетки шести страниц при ширине 320, 768 и 1280 
         cols:document.querySelector('#countries-grid') ? getComputedStyle(document.querySelector('#countries-grid')).gridTemplateColumns.split(' ').length : null,
         row:document.querySelector('#compare-table tbody tr') ? getComputedStyle(document.querySelector('#compare-table tbody tr')).display : null,
       }));
-      if (metrics.width !== width) {
-        const extent=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth && !el.closest('.world-map__viewport')).slice(0,10).map(el=>[el.tagName,el.className,el.getBoundingClientRect().right]));
+      if (metrics.width !== width || route === 'index.html') {
+        const extent=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth && !el.closest('.world-map__viewport,.sr-only,select option,[hidden]')).slice(0,10).map(el=>[el.tagName,el.className,el.getBoundingClientRect().right]));
         const details=await page.evaluate(()=>{
           const result=[];
           const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
           for(let node=walker.nextNode();node;node=walker.nextNode()){
-            if(!node.textContent.trim() || node.parentElement.closest('.world-map__viewport'))continue;
+            if(!node.textContent.trim() || node.parentElement.closest('.world-map__viewport,.sr-only,select,script,style,[hidden]'))continue;
             const range=document.createRange();
             range.selectNodeContents(node);
             if(range.getBoundingClientRect().right>innerWidth)result.push(node.textContent.trim().slice(0,42));
           }
           return [innerWidth,document.body.scrollWidth,document.documentElement.clientWidth,result.slice(0,8)];
         });
-        console.log('Layout check',route,width,JSON.stringify({extent,details}));
+        if (metrics.width !== width || extent.length || details[3].length) {
+          console.log('Layout check',route,width,JSON.stringify({extent,details}));
+        }
+        expect.soft(extent,route+' visible elements at '+width).toEqual([]);
+        expect.soft(details[3],route+' text at '+width).toEqual([]);
       }
       expect.soft(metrics.width,route+' at '+width).toBe(width);
       expect(metrics.content).toBe(({320:292,768:732,1280:1180})[width]);
