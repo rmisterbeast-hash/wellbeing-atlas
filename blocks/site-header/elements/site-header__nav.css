@@ -4,5 +4,10 @@
 
 .site-header__nav.is-open{display:flex}
 @media (min-width: 681px) {
-  .site-header__nav{display:flex;flex-direction:row;align-items:center;flex-basis:auto;width:auto;padding-bottom:0}
+  .site-header__nav{display:flex;flex-direction:row;align-items:center;flex-basis:auto;width:auto;padding-bottom:0;gap:3px;flex-wrap:wrap;justify-content:flex-end}
+  .site-header__nav a{padding-inline:7px}
+}
+@media (min-width: 881px) {
+  .site-header__nav{gap:7px}
+  .site-header__nav a{padding-inline:13px}
 }

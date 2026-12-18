@@ -380,7 +380,11 @@ test('Сетки шести страниц при ширине 320, 768 и 1280 
         cols:document.querySelector('#countries-grid') ? getComputedStyle(document.querySelector('#countries-grid')).gridTemplateColumns.split(' ').length : null,
         row:document.querySelector('#compare-table tbody tr') ? getComputedStyle(document.querySelector('#compare-table tbody tr')).display : null,
       }));
-      expect(metrics.width,route+' at '+width).toBe(width);
+      if (metrics.width !== width) {
+        const extent=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth && !el.closest('.world-map__viewport')).slice(0,10).map(el=>[el.tagName,el.className,el.getBoundingClientRect().right]));
+        console.log('Layout check',route,width,JSON.stringify(extent));
+      }
+      expect.soft(metrics.width,route+' at '+width).toBe(width);
       expect(metrics.content).toBe(({320:292,768:732,1280:1180})[width]);
       if(route==='countries.html')expect(metrics.cols).toBe(({320:1,768:2,1280:3})[width]);
       if(route==='compare.html')expect(metrics.row).toBe(width===320?'block':'table-row');
