@@ -27,7 +27,8 @@ jobs:
           node --check js/app.js
           node --check tests/validate.mjs
       - name: Verify actual dataset integrity and page structure
-        run: node tests/validate.mjs
+        run: |
+          node tests/validate.mjs
           node tests/contrast.mjs
       - name: Install Playwright browser
         run: |

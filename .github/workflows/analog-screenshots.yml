@@ -11,7 +11,7 @@ on:
       - '.github/workflows/analog-screenshots.yml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   capture:
     runs-on: ubuntu-latest
@@ -27,18 +27,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Render real analog sites and log errors
         run: node scripts/capture_analogs.cjs
-      - name: Commit verified comparison screenshots
-        if: github.event_name == 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/analog-screenshots/
-          if ! git diff --staged --quiet; then
-            git commit -m "Document actual homepage and inner-page analog screenshots"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
-          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
