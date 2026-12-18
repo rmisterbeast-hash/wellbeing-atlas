@@ -355,3 +355,77 @@ test('Все шесть факторов имеют вывод 40–70 слов;
  await page.locator('#calculate-btn').click();
  await expect(page.locator('#calculator-result')).toContainText('задайте ненулевой вес');
 });
+
+test('Сетки шести страниц при ширине 320, 768 и 1280 пикселей',async({page})=>{
+  test.setTimeout(95000);
+  const routes = ['index.html','countries.html','country.html?name=Finland','compare.html','factors.html','about.html'];
+  for (const route of routes) {
+    const response=await page.goto(base+route,{waitUntil:'load'});
+    expect(response.status()).toBe(200);
+    if (route === 'index.html') await expect(page.locator('#ranking-top li')).toHaveCount(5);
+    if (route.startsWith('country.')) {
+      const description=page.locator('#country-description');
+      await expect(description).toContainText('Финляндия');
+      const n=(await description.innerText()).trim().split(/\s+/).length;
+      expect(n).toBeGreaterThanOrEqual(100);
+      expect(n).toBeLessThanOrEqual(150);
+    }
+    if (route==='countries.html') await expect(page.locator('#countries-grid .card')).toHaveCount(12);
+    if (route==='compare.html') await expect(page.locator('#compare-table tbody tr')).toHaveCount(6);
+    for (const width of [320,768,1280]) {
+      await page.setViewportSize({width,height:860});
+      await page.evaluate(async()=>{await document.fonts.ready; await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+      const metrics=await page.evaluate(()=>({
+        width:document.documentElement.scrollWidth,
+        content:document.querySelector('main .container').clientWidth,
+        cols:document.querySelector('#countries-grid') ? getComputedStyle(document.querySelector('#countries-grid')).gridTemplateColumns.split(' ').length : null,
+        row:document.querySelector('#compare-table tbody tr') ? getComputedStyle(document.querySelector('#compare-table tbody tr')).display : null,
+      }));
+      if (metrics.width !== width || route === 'index.html') {
+        const extent=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth && !el.closest('.world-map__viewport,.sr-only,select option,[hidden]')).slice(0,10).map(el=>[el.tagName,el.className,el.getBoundingClientRect().right]));
+        const details=await page.evaluate(()=>{
+          const result=[];
+          const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+          for(let node=walker.nextNode();node;node=walker.nextNode()){
+            if(!node.textContent.trim() || node.parentElement.closest('.world-map__viewport,.sr-only,select,script,style,[hidden]'))continue;
+            const range=document.createRange();
+            range.selectNodeContents(node);
+            if(range.getBoundingClientRect().right>innerWidth)result.push(node.textContent.trim().slice(0,42));
+          }
+          return [innerWidth,document.body.scrollWidth,document.documentElement.clientWidth,result.slice(0,8)];
+        });
+        if (metrics.width !== width || extent.length || details[3].length) {
+          console.log('Layout check',route,width,JSON.stringify({extent,details}));
+        }
+        expect.soft(extent,route+' visible elements at '+width).toEqual([]);
+        expect.soft(details[3],route+' text at '+width).toEqual([]);
+      }
+      expect.soft(metrics.width,route+' at '+width).toBe(width);
+      expect(metrics.content).toBe(({320:292,768:732,1280:1180})[width]);
+      if(route==='countries.html')expect(metrics.cols).toBe(({320:1,768:2,1280:3})[width]);
+      if(route==='compare.html')expect(metrics.row).toBe(width===320?'block':'table-row');
+      if(width===320)await expect(page.locator('#menu-toggle')).toBeVisible();
+      else await expect(page.locator('#main-menu')).toBeVisible();
+    }
+  }
+});
+
+test('Подпись под графиком использует последний общий год и очищается при повторе страны',async({page})=>{
+  await page.goto(base+'compare.html');
+  const note=page.locator('#comparison-year');
+  const rows=JSON.parse(require('node:fs').readFileSync('data/happiness.json','utf8')).records;
+  for (const keys of [['Finland','Moldova'],['Finland','Moldova','Denmark']]) {
+    if(keys.length===3)await page.locator('#compare-three').selectOption('Denmark');
+    const common=rows.filter(r=>r.name===keys[0] && keys.every(name=>rows.some(q=>q.name===name && q.year===r.year && Number.isFinite(q.score))));
+    const year=Math.max(...common.map(q=>q.year));
+    await expect(note).toContainText(String(year));
+    const scores=keys.map(name=>rows.find(r=>r.name===name && r.year===year).score);
+    for(const score of scores)await expect(note).toContainText(score.toFixed(3).replace('.',','));
+    const n=(await note.innerText()).trim().split(/\s+/).length;
+    expect(n).toBeGreaterThanOrEqual(40);
+    expect(n).toBeLessThanOrEqual(70);
+  }
+  await page.locator('#compare-two').selectOption('Finland');
+  await expect(note).toBeEmpty();
+  await expect(page.locator('#compare-links')).toBeEmpty();
+});
