@@ -120,7 +120,7 @@ async function renderCountry(){
  const bars=$("#factor-scales");bars.replaceChildren();
  for(const [key,label] of Object.entries(factorLabels))renderBar(bars,label,country?.contributions?.[key],getFactorRange(countries,key));
  text("#country-description",country?
- `В отчёте 2024 года ${country.nameRu} занимает ${country.rank}-е место среди ${countries.length} стран, а опубликованная оценка жизни составляет ${formatScore(country.score)} балла по шкале от 0 до 10. Эта величина относится к многолетнему периоду расчёта отчёта. Шкалы факторов показывают вклады в объясняющую модель, а не исходные показатели в денежных единицах или годах. Годовые точки на соседнем графике отображают самостоятельные наблюдения, поэтому их нельзя механически приравнивать к отчётному рейтингу. Наличие статистической связи между двумя величинами само по себе не устанавливает причинность.`:
+ `В отчёте 2024 года ${country.nameRu} занимает ${country.rank}-е место среди ${countries.length} стран, а опубликованная оценка жизни составляет ${formatScore(country.score)} балла по шкале от 0 до 10. Эта величина относится к многолетнему периоду расчёта отчёта. Шкалы факторов показывают вклады в объясняющую модель, а не исходные показатели в денежных единицах или годах. Годовые точки на соседнем графике отображают самостоятельные наблюдения, поэтому их нельзя механически приравнивать к отчётному рейтингу. Наличие статистической связи между двумя величинами само по себе не устанавливает причинность. Чтобы прочитать график, найдите год первого наблюдения и проследите, как менялась оценка к концу ряда. Сопоставьте её со шкалой от нуля до десяти. При отсутствии данных за отдельные годы вывод относится только к тем датам, когда проводились опросы.`:
  "Страна представлена в исторических наблюдениях, но отсутствует в опубликованном срезе 2024 года. Поэтому оценка 2024 и шкалы факторов не отображаются как числовые нули.");
  const nearby=$("#nearby-countries");if(country){const idx=countries.findIndex(c=>c.name===name);const neighbours=countries.slice(Math.max(0,idx-1),idx+3).filter(c=>c.name!==name).slice(0,3);neighbours.forEach(c=>nearby.append(countryCard(c,reportCountryUrl(c.name))));}
  const button=$("#favorite-button");function drawFav(){const selected=favoritesRead().includes(name);button.textContent=selected?"★ Удалить из избранного":"☆ Добавить в избранное";button.setAttribute("aria-pressed",String(selected));}
@@ -128,6 +128,18 @@ async function renderCountry(){
  const updated=has?arr.filter(x=>x!==name):[...arr,name];if(!favoritesWrite(updated))alert("Браузер запретил сохранение данных.");drawFav();});drawFav();
  }catch(e){introError("country-status",e);}
 }
+function describeSharedYear(years, datasets) {
+  const common = years.map((_, i) => i).filter(i => datasets.every(series => Number.isFinite(series.data[i])));
+  if (!common.length) {
+    return "За 2005–2023 годы нет ни одного года с оценками сразу для всех выбранных стран. Отдельные точки показывают только имеющиеся наблюдения. Сравнить баллы за один и тот же год для этой группы нельзя. Попробуйте оставить две страны или выберите другую пару с пересекающимися рядами.";
+  }
+  const i = common.at(-1);
+  const scores = datasets.map(s => s.data[i]);
+  const values = datasets.map(s => s.label + " — " + formatScore(s.data[i])).join(", ");
+  const spread = Math.max(...scores) - Math.min(...scores);
+  return `Последний общий год наблюдений — ${years[i]}. Средние оценки жизни в баллах по шкале от нуля до десяти составили ${values}. Разность максимальной и минимальной оценок равна ${formatScore(spread)} балла. Для сопоставления использованы годовые ответы жителей. В таблице ниже приведены вклады факторов за период отчёта 2024 года.`;
+}
+
 async function renderCompare(){
  try{
  const [d,h]=await Promise.all([loadData("countries"),loadData("happiness")]);
@@ -137,10 +149,11 @@ async function renderCompare(){
  const keys=Object.keys(factorLabels);
  function render(){
   const chosen=selects.map(el=>el.value).filter(Boolean);
-  if(new Set(chosen).size!==chosen.length){setStatus("compare-status","Выберите разные страны для сравнения.",true);$("#compare-table").replaceChildren();text("#compare-summary","В сравнении обнаружены повторяющиеся страны. График и сводные значения не используются для вывода до выбора разных государств. Измените повторяющийся пункт: одно и то же государство не может считаться двумя независимыми объектами сравнения. После выбора разных стран будет построена годовая динамика, а отдельно — таблица вкладов факторов за 2024 год. Пока различия между странами не вычисляются и не интерпретируются.");chartInstances.get("compare-chart")?.destroy();chartInstances.delete("compare-chart");return;}
+  if(new Set(chosen).size!==chosen.length){setStatus("compare-status","Выберите разные страны для сравнения.",true);$("#compare-table").replaceChildren();$("#compare-links").replaceChildren();text("#comparison-year","");text("#compare-summary","В сравнении обнаружены повторяющиеся страны. График и сводные значения не используются для вывода до выбора разных государств. Измените повторяющийся пункт: одно и то же государство не может считаться двумя независимыми объектами сравнения. После выбора разных стран будет построена годовая динамика, а отдельно — таблица вкладов факторов за 2024 год. Пока различия между странами не вычисляются и не интерпретируются.");chartInstances.get("compare-chart")?.destroy();chartInstances.delete("compare-chart");return;}
   setStatus("compare-status","Сравниваются "+chosen.map(n=>countryLabel(n,countries)).join(", ")+".");
   const years=[...new Set(h.records.map(r=>r.year))].sort((a,b)=>a-b);
   const datasets=chosen.map((name,i)=>{const m=new Map(countryAnnualRows(name,h.records).map(x=>[x.year,x.score]));return {label:countryLabel(name,countries),data:years.map(y=>m.get(y)??null),borderColor:palette[i],backgroundColor:palette[i],tension:.18,pointRadius:2,spanGaps:false};});
+  text("#comparison-year",describeSharedYear(years,datasets));
   draw("compare-chart",chartConfig("line",datasets,years,{yMin:0,yMax:10}));
   const table=$("#compare-table");table.replaceChildren();const head=make("thead"),hr=make("tr");hr.append(make("th",null,"Показатель (вклад 2024)"));chosen.forEach(n=>hr.append(make("th",null,countryLabel(n,countries))));head.append(hr);table.append(head);
   const body=make("tbody");for(const key of keys){const tr=make("tr");tr.append(make("th",null,factorLabels[key]));chosen.forEach(n=>{const td=make("td",null,formatScore(countries.find(c=>c.name===n)?.contributions[key]));td.dataset.label=countryLabel(n,countries);tr.append(td);});body.append(tr);}table.append(body);
