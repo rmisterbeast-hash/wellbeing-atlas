@@ -42,3 +42,44 @@ jobs:
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
+  verify-publication:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check published HTML, styles, modules and data against this revision
+        shell: python
+        run: |
+          from pathlib import Path
+          from time import sleep
+          from urllib.request import urlopen
+          from urllib.error import URLError
+          import os
+          root = "https://rmisterbeast-hash.github.io/world-happiness-report/"
+          files = sorted(Path().glob("*.html")) + [Path("style.css")]
+          for folder, pattern in [("blocks", "*.css"), ("js","*.js"), ("data","*.json")]:
+              files.extend(sorted(Path(folder).rglob(pattern)))
+          assert len(list(Path().glob("*.html"))) == 6
+          pending = set(files)
+          for attempt in range(5):
+              for path in sorted(pending):
+                  route = "" if path.name == "index.html" else path.as_posix()
+                  try:
+                      with urlopen(root + route + "?rev=" + os.environ["GITHUB_SHA"], timeout=15) as response:
+                          if response.status == 200 and response.read() == path.read_bytes():
+                              pending.remove(path)
+                              print("HTTP 200, identical:", path)
+                  except (URLError, TimeoutError) as error:
+                      print(path, error)
+              if not pending:
+                  break
+              if attempt < 4:
+                  sleep(12)
+          if pending:
+              raise SystemExit("Check publication: " + ", ".join(map(str,sorted(pending))))
+          print("All published files checked:",len(files))
