@@ -5,6 +5,9 @@ on:
     paths:
       - 'scripts/capture_screenshots.cjs'
       - '*.html'
+      - 'style.css'
+      - 'blocks/**/*.css'
+      - 'js/**/*.js'
       - 'tests/validate.mjs'
       - 'data/*.json'
       - '.github/workflows/screenshots.yml'
