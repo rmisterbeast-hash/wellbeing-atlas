@@ -382,7 +382,18 @@ test('Сетки шести страниц при ширине 320, 768 и 1280 
       }));
       if (metrics.width !== width) {
         const extent=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth && !el.closest('.world-map__viewport')).slice(0,10).map(el=>[el.tagName,el.className,el.getBoundingClientRect().right]));
-        console.log('Layout check',route,width,JSON.stringify(extent));
+        const details=await page.evaluate(()=>{
+          const result=[];
+          const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+          for(let node=walker.nextNode();node;node=walker.nextNode()){
+            if(!node.textContent.trim() || node.parentElement.closest('.world-map__viewport'))continue;
+            const range=document.createRange();
+            range.selectNodeContents(node);
+            if(range.getBoundingClientRect().right>innerWidth)result.push(node.textContent.trim().slice(0,42));
+          }
+          return [innerWidth,document.body.scrollWidth,document.documentElement.clientWidth,result.slice(0,8)];
+        });
+        console.log('Layout check',route,width,JSON.stringify({extent,details}));
       }
       expect.soft(metrics.width,route+' at '+width).toBe(width);
       expect(metrics.content).toBe(({320:292,768:732,1280:1180})[width]);

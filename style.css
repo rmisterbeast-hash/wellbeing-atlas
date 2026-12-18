@@ -27,6 +27,9 @@ h3{font-size:1.25rem;font-weight:800}
 p{margin:.2em 0 1.15em}
 p:last-child{margin-bottom:0}
 .container{width:min(calc(100% - 28px),1180px);margin:0 auto}
+main .container{overflow-wrap:anywhere}
+.ranking li a{min-width:0}
+.ranking li strong{flex-shrink:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip-link{position:absolute;top:-200px;left:20px;z-index:1000;background:var(--ink);color:white;padding:10px}
 .skip-link:focus{top:12px}
