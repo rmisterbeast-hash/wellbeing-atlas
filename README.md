@@ -1,6 +1,6 @@
 # Атлас благополучия — World Happiness Report 2024
 
-[Открыть сайт на GitHub Pages](https://rmisterbeast-hash.github.io/world-happiness-report/) · [Запустить обработку в Google Colab](https://colab.research.google.com/github/rmisterbeast-hash/world-happiness-report/blob/main/notebooks/preprocess_whr2024.ipynb) · [Скриншоты](./docs/screenshots/README.md)
+[Открыть сайт на GitHub Pages](https://rmisterbeast-hash.github.io/wellbeing-atlas/) · [Запустить обработку в Google Colab](https://colab.research.google.com/github/rmisterbeast-hash/wellbeing-atlas/blob/main/notebooks/preprocess_whr2024.ipynb) · [Скриншоты](./docs/screenshots/README.md)
 
 **Автор** — Канивец Егор, группа 301, экономический факультет ПГУ им. Т. Г. Шевченко.  
 **Руководитель** — Саломатина Е. В.  
@@ -12,12 +12,12 @@
 
 | Страница | Что можно сделать |
 | --- | --- |
-| [Главная](https://rmisterbeast-hash.github.io/world-happiness-report/) | Переключить год рейтинга, найти страну на карте мышью, с клавиатуры или касанием. На карте 137 контуров и 6 точечных маркеров. |
-| [Каталог](https://rmisterbeast-hash.github.io/world-happiness-report/countries.html) | Ввести русское или английское название, отобрать страны по региону, изменить сортировку и перейти к следующей странице результатов. |
-| [Карточка страны](https://rmisterbeast-hash.github.io/world-happiness-report/country.html?name=Finland) | Посмотреть годовые оценки, шесть вкладов факторов и соседей по рейтингу. В избранном браузера можно хранить до пяти стран. |
-| [Сравнение](https://rmisterbeast-hash.github.io/world-happiness-report/compare.html) | Сопоставить две или три страны, прочитать вывод по последнему общему году, изучить таблицу вкладов за период отчёта. |
-| [Факторы](https://rmisterbeast-hash.github.io/world-happiness-report/factors.html) | Выбрать ось диаграммы рассеяния и задать веса факторов от 0 до 5. Калькулятор даёт условный результат, который не влияет на опубликованные места стран. |
-| [О данных](https://rmisterbeast-hash.github.io/world-happiness-report/about.html) | Уточнить происхождение данных, способ обработки, значения терминов и условия использования материалов. |
+| [Главная](https://rmisterbeast-hash.github.io/wellbeing-atlas/) | Переключить год рейтинга, найти страну на карте мышью, с клавиатуры или касанием. На карте 137 контуров и 6 точечных маркеров. |
+| [Каталог](https://rmisterbeast-hash.github.io/wellbeing-atlas/countries.html) | Ввести русское или английское название, отобрать страны по региону, изменить сортировку и перейти к следующей странице результатов. |
+| [Карточка страны](https://rmisterbeast-hash.github.io/wellbeing-atlas/country.html?name=Finland) | Посмотреть годовые оценки, шесть вкладов факторов и соседей по рейтингу. В избранном браузера можно хранить до пяти стран. |
+| [Сравнение](https://rmisterbeast-hash.github.io/wellbeing-atlas/compare.html) | Сопоставить две или три страны, прочитать вывод по последнему общему году, изучить таблицу вкладов за период отчёта. |
+| [Факторы](https://rmisterbeast-hash.github.io/wellbeing-atlas/factors.html) | Выбрать ось диаграммы рассеяния и задать веса факторов от 0 до 5. Калькулятор даёт условный результат, который не влияет на опубликованные места стран. |
+| [О данных](https://rmisterbeast-hash.github.io/wellbeing-atlas/about.html) | Уточнить происхождение данных, способ обработки, значения терминов и условия использования материалов. |
 
 [![Главная страница в браузере при ширине 1280 пикселей](./docs/screenshots/index-1280.jpg)](./docs/screenshots/README.md)
 
@@ -25,8 +25,8 @@
 
 Исходный набор — [World Happiness Report 2024 на Kaggle](https://www.kaggle.com/datasets/jainaru/world-happiness-report-2024-yearly-updated). Методика описана в [докладе 2024 года](https://www.worldhappiness.report/ed/2024/). Рейтинг выпуска основан на средних оценках за 2021–2023 годы. Отдельные годовые оценки за 2005–2023 годы образуют другой ряд. Значение из доклада не добавляется на график как наблюдение за 2024 год.
 
-1. Открыть [блокнот из репозитория](https://colab.research.google.com/github/rmisterbeast-hash/world-happiness-report/blob/main/notebooks/preprocess_whr2024.ipynb) или [сохранённую копию в Colab](https://colab.research.google.com/drive/1u4BDxdGojPolkbXbXfUK7JpN3XP71KIC?usp=sharing). Выполнить ячейки по порядку.
-2. Загрузить две таблицы CSV. В [описании источников](./data/README.md) приведены адреса копий. Для [проверки оригинала Kaggle](./scripts/compare_kaggle_original.py) используются [контрольные суммы и сопоставление записей](./docs/audit/kaggle-sha256-verification.md).
+1. Открыть [блокнот из репозитория](https://colab.research.google.com/github/rmisterbeast-hash/wellbeing-atlas/blob/main/notebooks/preprocess_whr2024.ipynb) или [сохранённую копию в Colab](https://colab.research.google.com/drive/1u4BDxdGojPolkbXbXfUK7JpN3XP71KIC?usp=sharing). Выполнить ячейки по порядку.
+2. Загрузить две таблицы CSV. В [описании источников](./data/README.md) приведены адреса копий. Для [проверки оригинала Kaggle](https://github.com/rmisterbeast-hash/wellbeing-atlas/actions/workflows/kaggle-original.yml) используются [контрольные суммы и сопоставление записей](./docs/audit/kaggle-sha256-verification.md).
 3. Привести заголовки и названия стран к общей схеме. Английское название служит ключом. Для каталога добавлены русские названия и регионы. Пропуски сохраняются как `null`.
 4. Сохранить позиции рейтинга выпуска и отдельно рассчитать места по имеющимся оценкам каждого года. Число стран меняется от года к году. При охвате менее 50 стран сайт показывает предупреждение.
 5. Поместить результаты в `data/` и выполнить проверки, приведённые ниже.
@@ -43,7 +43,7 @@
 
 Шесть HTML-документов и общая таблица стилей `style.css` находятся в корне. В `blocks/` собраны компоненты Nested БЭМ с каталогами `elements/` и `modifiers/`. Стили построены по принципу mobile-first. Применены CSS-переменные, Grid и Flexbox. Папка `js/` содержит модули JavaScript, загрузку данных через Fetch API, построение графиков Chart.js и работу с localStorage. В `notebooks/` находится блокнот обработки, в `scripts/` — сценарии подготовки и проверки материалов.
 
-Для локального просмотра запустить из корня проекта `python -m http.server 8000` и открыть [http://localhost:8000/](http://localhost:8000/). Сервер нужен для загрузки JSON. Для публикации GitHub Actions собирает статические файлы из ветки `main` и передаёт их в GitHub Pages.
+Для локального просмотра запустить из корня проекта `python -m http.server 8000` и открыть [http://localhost:8000/](http://localhost:8000/). Сервер нужен для загрузки JSON. Для публикации GitHub Actions собирает статические файлы из ветки `main` и передаёт их в GitHub Pages. Отдельный [сценарий](./scripts/verify_preprocessing.py) повторно выполняет код блокнота и сопоставляет результаты с тремя файлами JSON.
 
 ## Проектирование и проверка
 
@@ -51,8 +51,8 @@
 - [Снимки в Chromium](./docs/screenshots/README.md) и [протокол](./docs/screenshots/manifest.json) фиксируют HTTP-код, ширину окна и документа, ошибки JavaScript при 320, 768 и 1280 пикселях.
 - Для проверки структуры и данных выполнить `node tests/validate.mjs`, для проверки контраста — `node tests/contrast.mjs`.
 - Для повторения браузерных проверок при запущенном локальном сервере выполнить `npm install --no-save @playwright/test@1.56.1`, затем `npx playwright install --with-deps` и `npx playwright test --config=playwright.config.cjs`.
-- [Журнал автоматических проверок](https://github.com/rmisterbeast-hash/world-happiness-report/actions/workflows/quality.yml) содержит результаты для Chromium, Firefox и WebKit. Проверка WebKit в Playwright не подтверждает ручной запуск Safari на устройстве Apple.
-- [Релиз v1.0](https://github.com/rmisterbeast-hash/world-happiness-report/releases/tag/v1.0) сохраняет исходную версию проекта. В основной ветке уточнены адаптивная вёрстка, тексты и проверки. Автоматические сборки изображений и снимков сохраняются в артефактах GitHub Actions. Для включения в репозиторий результаты проверяются отдельно.
+- [Журнал автоматических проверок](https://github.com/rmisterbeast-hash/wellbeing-atlas/actions/workflows/quality.yml) содержит результаты для Chromium, Firefox и WebKit. Проверка WebKit в Playwright не подтверждает ручной запуск Safari на устройстве Apple.
+- [Релиз v1.0](https://github.com/rmisterbeast-hash/wellbeing-atlas/releases/tag/v1.0) содержит версию для защиты. В [журнале публикаций](https://github.com/rmisterbeast-hash/wellbeing-atlas/actions/workflows/deploy.yml) можно проверить, совпадают ли файлы на GitHub Pages с файлами проекта. Автоматические сборки изображений и снимков сохраняются в артефактах GitHub Actions. Для включения в репозиторий результаты проверяются отдельно.
 
 ## Лицензии и авторы материалов
 
@@ -62,4 +62,4 @@
 - Токио — [Maksym Kozlenko](https://commons.wikimedia.org/wiki/File:Tokyo_Street.jpg).
 - Париж — [DiscoA340](https://commons.wikimedia.org/wiki/File:City_Street_in_Paris,_France_2.jpg).
 
-Границы подготовлены по данным Natural Earth. Для графиков используется Chart.js, для оформления — шрифты Nunito и Open Sans. Лицензии этих материалов действуют отдельно. В [метаданных набора Kaggle](https://github.com/rmisterbeast-hash/world-happiness-report/actions/runs/50305024369) указана CC0. Для первичных данных Gallup следует учитывать [условия доступа World Happiness Report](https://www.worldhappiness.report/data-sharing/).
+Границы подготовлены по данным Natural Earth. Для графиков используется Chart.js, для оформления — шрифты Nunito и Open Sans. Лицензии этих материалов действуют отдельно. В [метаданных набора Kaggle](https://www.kaggle.com/datasets/jainaru/world-happiness-report-2024-yearly-updated) указана CC0. Для первичных данных Gallup следует учитывать [условия доступа World Happiness Report](https://www.worldhappiness.report/data-sharing/).
