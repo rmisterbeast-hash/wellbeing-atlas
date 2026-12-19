@@ -9,14 +9,7 @@
 .world-map__viewport svg{display:block;width:100%;min-width:760px;height:auto}
 .world-map__country{stroke:#FFFEFA;stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;transition:fill .15s,filter .15s;outline:none}
 .world-map__country:hover,.world-map__country:focus-visible{filter:brightness(.86) saturate(1.08)}
-.world-map__country--selected{filter:brightness(.76) saturate(1.2)}
-.world-map__country--selected:hover,.world-map__country--selected:focus-visible{filter:brightness(.7) saturate(1.18)}
 .world-map__country--no-data{cursor:help}
-.world-map__marker{cursor:pointer;stroke:none}
-.world-map__marker:hover .world-map__marker-ring,.world-map__marker:focus-visible .world-map__marker-ring{stroke-width:1.6}
-.world-map__marker-ring{fill:none;stroke:var(--ink);stroke-width:1.6;pointer-events:none}
-.world-map__marker-dot{stroke:#fff;stroke-width:1.7;pointer-events:none}
-.world-map__marker>circle:first-child{pointer-events:all}
 .world-map__legend{display:flex;align-items:center;gap:9px 12px;flex-wrap:wrap;margin:8px 20px 12px;font-size:.79rem;color:#454B61}
 .world-map__legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .world-map__swatch{width:15px;height:15px;border:1px solid #6E756C44;border-radius:4px;display:inline-block;flex-shrink:0}
@@ -26,7 +19,7 @@
 .world-map__detail h3{font-size:1.6rem;margin:0}
 .world-map__detail p{font-size:.92rem;color:#51586C;margin:0}
 .world-map__detail .world-map__value{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;margin:2px 0}
-.world-map__value strong{font-family:Nunito,Arial,sans-serif;font-size:3rem;font-weight:900;line-height:1}
+.world-map__value strong{font-family:var(--heading-font);font-size:3rem;font-weight:900;line-height:1}
 .world-map__value span{font-weight:700;font-size:.85rem}
 .world-map__detail .button{margin-top:auto;padding:11px 13px;text-align:center;font-size:.9rem}
 .world-map__note{font-size:.85rem;color:#62687A;max-width:1000px}

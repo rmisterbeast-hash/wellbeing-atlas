@@ -13,10 +13,10 @@
 | Страница | Что можно сделать |
 | --- | --- |
 | [Главная](https://rmisterbeast-hash.github.io/wellbeing-atlas/) | Переключить год рейтинга, найти страну на карте мышью, с клавиатуры или касанием. На карте 137 контуров и 6 точечных маркеров. |
-| [Каталог](https://rmisterbeast-hash.github.io/wellbeing-atlas/countries.html) | Ввести русское или английское название, отобрать страны по региону, изменить сортировку и перейти к следующей странице результатов. |
-| [Карточка страны](https://rmisterbeast-hash.github.io/wellbeing-atlas/country.html?name=Finland) | Посмотреть годовые оценки, шесть вкладов факторов и соседей по рейтингу. В избранном браузера можно хранить до пяти стран. |
+| [Каталог](https://rmisterbeast-hash.github.io/wellbeing-atlas/countries.html) | Ввести русское или английское название, отобрать страны по региону, выбрать период, вид карточек или таблицы, изменить сортировку и перейти к следующей странице результатов. |
+| [Карточка страны](https://rmisterbeast-hash.github.io/wellbeing-atlas/country.html?name=Finland) | Открыть подробности страны, посмотреть годовые оценки, вклады факторов и соседей по рейтингу. В избранном браузера можно хранить до пяти стран. |
 | [Сравнение](https://rmisterbeast-hash.github.io/wellbeing-atlas/compare.html) | Сопоставить две или три страны, прочитать вывод по последнему общему году, изучить таблицу вкладов за период отчёта. |
-| [Факторы](https://rmisterbeast-hash.github.io/wellbeing-atlas/factors.html) | Выбрать ось диаграммы рассеяния и задать веса факторов от 0 до 5. Калькулятор даёт условный результат, который не влияет на опубликованные места стран. |
+| [Факторы](https://rmisterbeast-hash.github.io/wellbeing-atlas/factors.html) | Выбрать один из шести факторов, открыть пояснение, задать веса от 0 до 5 и посмотреть подробности расчёта. Калькулятор даёт условный результат, который не влияет на опубликованные места стран. |
 | [О данных](https://rmisterbeast-hash.github.io/wellbeing-atlas/about.html) | Уточнить происхождение данных, способ обработки, значения терминов и условия использования материалов. |
 
 [![Главная страница в браузере при ширине 1280 пикселей](./docs/screenshots/index-1280.jpg)](./docs/screenshots/README.md)
@@ -52,7 +52,7 @@
 - Для проверки структуры и данных выполнить `node tests/validate.mjs`, для проверки контраста — `node tests/contrast.mjs`.
 - Для повторения браузерных проверок при запущенном локальном сервере выполнить `npm install --no-save @playwright/test@1.56.1`, затем `npx playwright install --with-deps` и `npx playwright test --config=playwright.config.cjs`.
 - [Журнал автоматических проверок](https://github.com/rmisterbeast-hash/wellbeing-atlas/actions/workflows/quality.yml) содержит результаты для Chromium, Firefox и WebKit. Проверка WebKit в Playwright не подтверждает ручной запуск Safari на устройстве Apple.
-- [Релиз v1.0](https://github.com/rmisterbeast-hash/wellbeing-atlas/releases/tag/v1.0) содержит версию для защиты. В [журнале публикаций](https://github.com/rmisterbeast-hash/wellbeing-atlas/actions/workflows/deploy.yml) можно проверить, совпадают ли файлы на GitHub Pages с файлами проекта. Автоматические сборки изображений и снимков сохраняются в артефактах GitHub Actions. Для включения в репозиторий результаты проверяются отдельно.
+- [Релиз v1.0](https://github.com/rmisterbeast-hash/wellbeing-atlas/releases/tag/v1.0) сохраняет исходную версию от 19 декабря. Последние изменения доступны в ветке `main` и на опубликованном сайте. В [журнале публикаций](https://github.com/rmisterbeast-hash/wellbeing-atlas/actions/workflows/deploy.yml) можно проверить, совпадают ли файлы на GitHub Pages с файлами проекта. Автоматические сборки изображений и снимков сохраняются в артефактах GitHub Actions. Для включения в репозиторий результаты проверяются отдельно.
 
 ## Лицензии и авторы материалов
 

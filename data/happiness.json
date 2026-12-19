@@ -4,7 +4,7 @@
   "kaggle": "https://www.kaggle.com/datasets/jainaru/world-happiness-report-2024-yearly-updated",
   "reportMirror": "https://raw.githubusercontent.com/A713158/World-Happiness-Analysis/main/Dataset_World_happiness_report_2024.csv",
   "annualMirror": "https://raw.githubusercontent.com/JLateef/Japan-Analysis/main/World-happiness-report-updated_2024.csv",
-  "note": "GitHub mirror copies have not been checksum-compared with Kaggle original. Report 2024 is a multi-year average; historical records are annual observations.",
+  "note": "Source checksums are recorded in data/README.md and checked against Kaggle. Report 2024 is a multi-year average; historical records are annual observations.",
   "years": [
    2005,
    2023
