@@ -1,0 +1,2 @@
+.world-map__country--selected{filter:brightness(.76) saturate(1.2)}
+.world-map__country--selected:hover,.world-map__country--selected:focus-visible{filter:brightness(.7) saturate(1.18)}

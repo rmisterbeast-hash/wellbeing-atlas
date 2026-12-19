@@ -429,3 +429,62 @@ test('Подпись под графиком использует последн
   await expect(note).toBeEmpty();
   await expect(page.locator('#compare-links')).toBeEmpty();
 });
+test('Таблица каталога, периоды и общие фильтры',async({page})=>{
+ await page.goto(base+'countries.html');
+ await expect(page.locator('#countries-grid .card')).toHaveCount(12);
+ await page.selectOption('#catalog-view','table');
+ const rows=page.locator('#countries-table tbody tr');
+ await expect(rows).toHaveCount(12);
+ for(const width of [320,768,1280]){
+  await page.setViewportSize({width,height:850});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+ await page.selectOption('#catalog-year','2005');
+ await expect(page.locator('#catalog-status')).toContainText('27 из 27');
+ await page.selectOption('#region-select','Western Europe');
+ await page.fill('#hero-country-search','Дания');
+ await expect(rows).toHaveCount(1);
+ await expect(rows.first()).toContainText('8,019');
+ await page.selectOption('#region-select','');
+ await page.selectOption('#catalog-year','2024');
+ await page.fill('#search-input','Moldova');
+ await expect(rows).toHaveCount(1);
+ await expect(rows.first()).toContainText('5,816');
+ await expect(rows.first().locator('td').first()).toHaveText('71');
+});
+test('Подробности страны, пояснение фактора и совпадение оценок',async({page})=>{
+ await page.goto(base+'country.html?name=Moldova');
+ await page.click('#country-more');
+ await expect(page.locator('#info-modal')).toContainText('5,816');
+ await page.keyboard.press('Escape');
+ await expect(page.locator('#country-more')).toBeFocused();
+ await page.goto(base+'compare.html');
+ await expect(page.locator('#compare-factor option')).toHaveCount(6);
+ await page.click('#compare-explain');
+ await expect(page.locator('#info-modal')).toBeVisible();
+ await page.keyboard.press('Escape');
+ await page.selectOption('#compare-one','Mauritius');
+ await expect(page.locator('#compare-summary')).toContainText('одинаковой оценкой');
+});
+test('Пояснения к шести факторам, контрольный расчёт и сброс результата',async({page})=>{
+ await page.goto(base+'factors.html');
+ await expect(page.locator('#factor-select option')).toHaveCount(6);
+ for(let index=0;index<6;index++){
+  await page.selectOption('#factor-select',{index});
+  await page.click('#explain-factor');
+  await expect(page.locator('#modal-body')).not.toBeEmpty();
+  await page.keyboard.press('Escape');
+ }
+ await page.locator('#calculator-inputs input').evaluateAll(list=>list.forEach(el=>{
+  el.value=({gdp:2,support:3})[el.dataset.factor]||0;
+  el.dispatchEvent(new Event('input',{bubbles:true}));
+ }));
+ await page.click('#calculate-btn');
+ await expect(page.locator('#calculator-result')).toContainText('0,733');
+ await page.click('#calculator-result button');
+ await expect(page.locator('#info-modal')).toContainText('0,733');
+ await page.keyboard.press('Escape');
+ await expect(page.locator('#calculator-result button')).toBeFocused();
+ await page.locator('#weight-gdp').press('ArrowRight');
+ await expect(page.locator('#calculator-result')).not.toContainText('0,733');
+});

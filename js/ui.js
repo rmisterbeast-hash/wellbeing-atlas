@@ -15,20 +15,22 @@ export function initNavigation(){
 let lastFocus=null;
 const modal=$("#info-modal"),panel=modal?.querySelector(".modal__panel");
 function getInfo(key){
- if(factorDetails[key])return [factorLabels[key],factorDetails[key]];
+ if(factorDetails[key])return [factorLabels[key],factorDetails[key]+" На шкале и в таблице вклад измеряется в баллах оценки жизни."];
  if(key==="scatter")return ["Диаграмма рассеяния","Каждая точка — отдельная страна в срезе отчёта 2024. По вертикали размещена средняя оценка жизни от 0 до 10, по горизонтали — вклад выбранного фактора в объясняющую модель. Скопление точек может указывать на статистическую связь, но не устанавливает причинности."];
- if(key==="history")return ["Годовая динамика","Каждая точка соответствует одной годовой оценке жизни из набора 2005–2023. Пропуски не заменяются нулями и приводят к разрывам линии. Число 2024 относится к отдельно опубликованному рейтингу за многолетний период, поэтому не добавляется в этот график."];
- if(key==="limitations")return ["Ограничения данных","Показатели отражают средние ответы участников опросов, а не индивидуальную оценку каждого жителя. Отчётный рейтинг 2024 и годовые значения не сопоставимы как точки одного ряда. Исходные CSV-копии получены из общедоступных зеркал и требуют финальной сверки с Kaggle. Персональный балл зависит от выбранных весов и не является научной рекомендацией."];
+ if(key==="history")return ["Годовая динамика","Каждая точка показывает среднюю оценку жизни за один год по шкале от 0 до 10. На графике сравнения линия прерывается, если за год нет наблюдения. В карточке представлены только годы с данными. Число 2024 относится к отдельно опубликованному рейтингу за многолетний период, поэтому не добавляется в этот график."];
+ if(key==="limitations")return ["Ограничения данных","Показатели отражают средние ответы участников опросов, а не индивидуальную оценку каждого жителя. Отчётный рейтинг 2024 и годовые значения не сопоставимы как точки одного ряда. В опросе Gallup участники указывают ступень лестницы Кантрила от 0 до 10. В рейтинге выпуска 2024 года объединены ответы за 2021–2023 годы. Контрольные суммы исходных файлов совпали с данными Kaggle. Персональный балл зависит от выбранных весов и не является научной рекомендацией."];
  return ["Справка","Подробная информация содержится на странице «О данных»."];
 }
 export function closeModal(){
  if(!modal||modal.hidden)return;
  modal.hidden=true;document.body.classList.remove("modal--open");
- lastFocus?.focus();lastFocus=null;
+ if(lastFocus?.isConnected)lastFocus.focus();lastFocus=null;
 }
 export function openInfo(key,opener=document.activeElement){
+ openDetails(...getInfo(key),opener);
+}
+export function openDetails(heading,body,opener){
  if(!modal||!panel)return;lastFocus=opener;
- const [heading,body]=getInfo(key);
  text("#modal-title",heading);text("#modal-body",body);
  modal.hidden=false;document.body.classList.add("modal--open");
  $("#modal-close")?.focus();
@@ -53,6 +55,6 @@ export function countryCard(country,href){
  const h=make("h3",null,country.nameRu||country.name);
  const score=make("div","card__metric",typeof country.score==="number"?country.score.toLocaleString("ru-RU",{minimumFractionDigits:3,maximumFractionDigits:3}):"нет данных");
  const foot=make("div","card__meta","Оценка жизни, 0–10");
- const link=makeLink(href,"Открыть карточку ↗","card__link");
+ const link=makeLink(href,"Открыть карточку ↗","card__link");link.setAttribute("aria-label","Открыть карточку страны «"+(country.nameRu||country.name)+"»");
  card.append(meta,h,score,foot,link);return card;
 }
