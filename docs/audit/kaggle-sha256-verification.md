@@ -2,7 +2,7 @@
 
 Дата: 21 октября 2026 года. Официально заданный преподавателем источник: https://www.kaggle.com/datasets/jainaru/world-happiness-report-2024-yearly-updated .
 
-Контрольный запуск в GitHub Actions: https://github.com/rmisterbeast-hash/world-happiness-report/actions/runs/39600771988 . Скрипт: `scripts/compare_kaggle_original.py`. Архив Kaggle скачан через `kagglehub` (версия датасета 1). Сравнивались оригиналы и именно те две общедоступные CSV-копии, на основе которых подготовлен сайт.
+[Журнал повторных проверок](https://github.com/rmisterbeast-hash/wellbeing-atlas/actions/workflows/kaggle-original.yml) содержит результаты [сопоставления файлов](../../scripts/compare_kaggle_original.py). Архив Kaggle скачан через `kagglehub` (версия датасета 1). Сравнивались оригиналы и именно те две общедоступные CSV-копии, на основе которых подготовлен сайт.
 
 | Файл | Строки | Размер, байт | SHA-256 (оригинал и копия) | Побайтовое совпадение |
 | --- | ---: | ---: | --- | --- |

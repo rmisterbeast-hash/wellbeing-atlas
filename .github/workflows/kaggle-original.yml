@@ -25,6 +25,22 @@ jobs:
         run: pip install kagglehub==0.3.13 pandas==2.3.3
       - name: Download assigned original Kaggle archive and compare
         run: python scripts/compare_kaggle_original.py
+      - name: Summarize source comparison
+        shell: python
+        run: |
+          import json, os
+          from pathlib import Path
+          report = json.loads(Path("docs/audit/original-kaggle-comparison.json").read_text(encoding="utf-8"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              print("### Сверка с архивом World Happiness Report 2024 на Kaggle\n", file=summary)
+              print("| Файл | Строк в оригинале | Общих ключей | Оценки и ключи совпали | Файлы идентичны |", file=summary)
+              print("| --- | ---: | ---: | --- | --- |", file=summary)
+              for key, title in [("snapshot", "Рейтинг"), ("annual", "Годовые данные")]:
+                  item = report["comparisons"][key]
+                  table = item["table"]
+                  equal = "да" if item["byteIdentical"] else "нет"
+                  matched = "да" if table["matching"] else "нет"
+                  print(f'| {title} | {table["originalRows"]} | {table["commonKeys"]} | {matched} | {equal} |', file=summary)
       - name: Upload comparison report if available
         if: always()
         uses: actions/upload-artifact@v4
