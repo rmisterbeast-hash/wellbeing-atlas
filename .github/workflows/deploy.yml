@@ -29,6 +29,8 @@ jobs:
         with:
           path: dist
   deploy:
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -52,7 +54,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check published HTML, styles, modules and data against this revision
+      - name: Check the published pages, styles, images, modules and data
+        env:
+          PUBLISHED_URL: ${{ needs.deploy.outputs.page_url }}
         shell: python
         run: |
           from pathlib import Path
@@ -60,9 +64,10 @@ jobs:
           from urllib.request import urlopen
           from urllib.error import URLError
           import os
-          root = "https://rmisterbeast-hash.github.io/world-happiness-report/"
+          root = os.environ["PUBLISHED_URL"].rstrip("/") + "/"
+          print("Published site:", root)
           files = sorted(Path().glob("*.html")) + [Path("style.css")]
-          for folder, pattern in [("blocks", "*.css"), ("js","*.js"), ("data","*.json")]:
+          for folder, pattern in [("blocks", "*.css"), ("js","*.js"), ("data","*.json"), ("images","*.webp"), ("images","*.svg")]:
               files.extend(sorted(Path(folder).rglob(pattern)))
           assert len(list(Path().glob("*.html"))) == 6
           pending = set(files)
