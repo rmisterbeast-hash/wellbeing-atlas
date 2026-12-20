@@ -109,8 +109,12 @@ test('Интерактивная карта: 143 реальные оценки, 
  await expect(page.locator('#map-country-name')).toHaveText('Сингапур');
  await expect(page.locator('#world-map-markers [data-country="Singapore"]')).toHaveAttribute('data-score',/^[0-9.]+$/);
  await expect(page.locator('#map-country-link')).toHaveAttribute('href',/Singapore/);
- await page.locator('#world-map-regions [data-geo-name="Angola"]').hover();
+ await page.locator('#world-map-regions [data-geo-name="Ангола"]').hover();
+ await expect(page.locator('#world-map-tooltip-name')).toHaveText('Ангола');
  await expect(page.locator('#world-map-tooltip-value')).toHaveText('Нет данных в рейтинге 2024');
+ const labels=await page.locator('#world-map-svg [data-geo-name]').evaluateAll(nodes=>nodes.map(n=>n.dataset.geoName));
+ expect(labels).toContain('Судан');
+ expect(labels.filter(label=>!/[А-Яа-яЁё]/.test(label)||/[a-z]/i.test(label)||label==='Нет названия')).toEqual([]);
 });
 test('Карта на мобильном: выбор страны без необходимости точного касания по контуру',async({page})=>{
  await page.setViewportSize({width:375,height:812});
@@ -170,20 +174,20 @@ test('Крым входит в геометрию Украины, а не Рос
 
 test('Крым: точное наведение показывает Украину, без кешированной карты',async({page})=>{
  await page.setViewportSize({width:1280,height:850});
- await page.goto(base+'?check=crimea-ukraine-20261020-v2');
- await expect(page.locator('#map-status')).toContainText('Крым отображается как часть Украины');
+ await page.goto(base+'?check=map-1');
+ await expect(page.locator('#map-status')).toContainText('143 стран');
  const crimea=page.locator('#world-map-markers [data-crimea="Ukraine"]');
  await expect(crimea).toHaveAttribute('data-country','Ukraine');
- await expect(crimea).toHaveAttribute('aria-label',/Крым — Украина/);
+ await expect(crimea).toHaveAttribute('aria-label',/^Украина,/);
  await expect(crimea).toHaveAttribute('data-score',/^[0-9.]+$/);
  const noStore=await page.evaluate(async()=>{
-  const response=await fetch('./data/world-map.json?v=crimea-ukraine-20261020-v2',{cache:'no-store'});
+  const response=await fetch('./data/world-map.json?v=map-1',{cache:'no-store'});
   const json=await response.json();
   return {ok:response.ok,meta:json.crimea?.key,revision:response.url};
  });
  expect(noStore.ok).toBe(true);
  expect(noStore.meta).toBe('Ukraine');
- expect(noStore.revision).toContain('crimea-ukraine-20261020-v2');
+ expect(noStore.revision).toContain('map-1');
  // Scroll to map viewport and convert the Crimean peninsula coordinate
  // from SVG user space into a real client pixel for pointer hit testing.
  await page.locator('#world-map-viewport').scrollIntoViewIfNeeded();
@@ -201,7 +205,7 @@ test('Крым: точное наведение показывает Украи�
  expect(hit.crimea).toBe('Ukraine');
  await page.mouse.move(hit.x,hit.y);
  await expect(page.locator('#world-map-tooltip')).toBeVisible();
- await expect(page.locator('#world-map-tooltip-name')).toHaveText('Крым — Украина');
+ await expect(page.locator('#world-map-tooltip-name')).toHaveText('Украина');
  await expect(page.locator('#world-map-tooltip-value')).toContainText('Оценка жизни:');
  // Recompute the exact screen coordinates after hover: sticky header resize
  // and scroll adjustment can move the SVG in WebKit between pointer events.

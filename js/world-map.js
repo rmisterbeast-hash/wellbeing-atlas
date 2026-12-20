@@ -27,7 +27,29 @@ function el(tag,className,value){
 }
 function setText(id,value){const node=document.getElementById(id);if(node)node.textContent=value;}
 
-export async function initWorldMap(countries){
+export async function initWorldMap(countries, historicalNames = {}){
+ const regionNames = {
+  ...historicalNames,
+  "Fiji": "Фиджи",
+  "Western Sahara": "Западная Сахара",
+  "Papua New Guinea": "Папуа — Новая Гвинея",
+  "The Bahamas": "Багамские Острова",
+  "Falkland Islands": "Фолклендские острова",
+  "Greenland": "Гренландия",
+  "French Southern and Antarctic Lands": "Французские Южные и Антарктические территории",
+  "East Timor": "Восточный Тимор",
+  "Puerto Rico": "Пуэрто-Рико",
+  "Guinea-Bissau": "Гвинея-Бисау",
+  "Equatorial Guinea": "Экваториальная Гвинея",
+  "Vanuatu": "Вануату",
+  "North Korea": "Северная Корея",
+  "New Caledonia": "Новая Каледония",
+  "Solomon Islands": "Соломоновы Острова",
+  "Brunei": "Бруней",
+  "Eritrea": "Эритрея",
+  "Northern Cyprus": "Северный Кипр",
+  "Somaliland": historicalNames["Somaliland region"] || "Сомалиленд"
+ };
  const root=document.getElementById("world-map");
  if(!root)return;
  const svg=document.getElementById("world-map-svg");
@@ -69,7 +91,7 @@ export async function initWorldMap(countries){
   }
  };
  function showTooltip(country,fallbackName,e){
-  tipName.textContent=fallbackName==="Крым — Украина"?"Крым — Украина":(country?.nameRu||fallbackName);
+  tipName.textContent=country?.nameRu || fallbackName;
   tipValue.textContent=country
    ?"Оценка жизни: "+formatScore(country.score)+" / 10 · место "+country.rank
    :"Нет данных в рейтинге 2024";
@@ -112,7 +134,7 @@ export async function initWorldMap(countries){
  };
 
  try{
-  const response=await fetch("./data/world-map.json?v=crimea-ukraine-20261020-v2",{cache:"no-store"});
+  const response=await fetch("./data/world-map.json?v=map-1",{cache:"no-store"});
   if(!response.ok)throw Error("HTTP "+response.status);
   const map=await response.json();
   if(!Array.isArray(map.features)||!Array.isArray(map.markers))throw Error("Некорректная геометрия");
@@ -124,31 +146,28 @@ export async function initWorldMap(countries){
   for(const feature of map.features){
    const path=svgNode("path",{d:feature.d,"fill-rule":"evenodd"});
    path.classList.add("world-map__country");
-   addRegion(path,feature.key,feature.name);
+   addRegion(path,feature.key,byName.get(feature.key)?.nameRu || regionNames[feature.name] || "Нет названия");
    frame.append(path);
   }
   layer.append(frame);
 
-  // Draw Crimea LAST among territorial fills so the real pointer hit
-  // unequivocally resolves to Ukraine, not the adjacent Russian path.
-  // The country rating still comes exclusively from countries.json.
   if(map.crimea?.key==="Ukraine" && typeof map.crimea.d==="string"){
    const ukrainian=byName.get("Ukraine");
    if(!ukrainian)throw Error("Ukraine is missing in the ratings dataset");
    crimeaOverlay=svgNode("path",{d:map.crimea.d,"fill-rule":"evenodd"});
    crimeaOverlay.classList.add("world-map__country","world-map__crimea");
    crimeaOverlay.dataset.country="Ukraine";
-   crimeaOverlay.dataset.geoName="Крым — Украина";
+   crimeaOverlay.dataset.geoName=ukrainian.nameRu;
    crimeaOverlay.dataset.crimea="Ukraine";
    crimeaOverlay.dataset.score=String(ukrainian.score);
    crimeaOverlay.style.fill=colorFor(ukrainian.score);
    crimeaOverlay.setAttribute("role","button");
    crimeaOverlay.setAttribute("tabindex","0");
-   crimeaOverlay.setAttribute("aria-label","Крым — Украина; оценка Украины "+formatScore(ukrainian.score)+" из 10; показать данные страны");
-   crimeaOverlay.addEventListener("pointerenter",e=>showTooltip(ukrainian,"Крым — Украина",e));
-   crimeaOverlay.addEventListener("pointermove",e=>showTooltip(ukrainian,"Крым — Украина",e));
+   crimeaOverlay.setAttribute("aria-label","Украина, "+formatScore(ukrainian.score)+" из 10; показать данные страны");
+   crimeaOverlay.addEventListener("pointerenter",e=>showTooltip(ukrainian,ukrainian.nameRu,e));
+   crimeaOverlay.addEventListener("pointermove",e=>showTooltip(ukrainian,ukrainian.nameRu,e));
    crimeaOverlay.addEventListener("pointerleave",hideTooltip);
-   crimeaOverlay.addEventListener("focus",e=>showTooltip(ukrainian,"Крым — Украина",e));
+   crimeaOverlay.addEventListener("focus",e=>showTooltip(ukrainian,ukrainian.nameRu,e));
    crimeaOverlay.addEventListener("blur",hideTooltip);
    crimeaOverlay.addEventListener("click",()=>{setActive("Ukraine");hideTooltip();});
    crimeaOverlay.addEventListener("keydown",e=>{
@@ -186,7 +205,7 @@ export async function initWorldMap(countries){
   // Pointer leave already hides the tooltip; scroll events during auto-focus must not dismiss it.
   const first=byName.has("Finland")?"Finland":countries[0]?.name;
   if(first)setActive(first);
-  setText("map-status",coverage.size+" стран и территорий с оценками. Крым отображается как часть Украины. Серый цвет — нет данных. Небольшие страны обозначены точками.");
+  setText("map-status",coverage.size+" стран и территорий с оценками. Серый цвет — нет данных. Небольшие страны обозначены точками.");
  }catch(error){
   console.error("World happiness map:",error);
   setText("map-status","Не удалось загрузить карту. Оценки стран по-прежнему доступны в каталоге.");
