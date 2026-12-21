@@ -1,4 +1,4 @@
-# Атлас благополучия — World Happiness Report 2024
+# Атлас благополучия
 
 [Открыть сайт на GitHub Pages](https://rmisterbeast-hash.github.io/wellbeing-atlas/) · [Запустить обработку в Google Colab](https://colab.research.google.com/github/rmisterbeast-hash/wellbeing-atlas/blob/main/notebooks/preprocess_whr2024.ipynb) · [Скриншоты](./docs/screenshots/README.md)
 
@@ -6,7 +6,7 @@
 **Руководитель** — Саломатина Е. В.  
 **Тема курсовой работы по дисциплине «WEB-дизайн»** — «Разработка информационного веб-сайта об уровне счастья и благополучия в странах мира».
 
-Сайт помогает найти страну, сопоставить средние оценки жизни её жителей за разные годы и сравнить данные нескольких стран. Например, можно открыть Финляндию и Молдову, выбрать Данию третьей страной и посмотреть, в каком году есть наблюдения сразу для всех трёх.
+На основе данных World Happiness Report 2024 сайт помогает найти страну, сопоставить средние оценки жизни её жителей за разные годы и сравнить данные нескольких стран. Например, можно открыть Финляндию и Молдову, выбрать Данию третьей страной и посмотреть, в каком году есть наблюдения сразу для всех трёх.
 
 ## Страницы и возможности
 
@@ -52,7 +52,7 @@
 - Для проверки структуры и данных выполнить `node tests/validate.mjs`, для проверки контраста — `node tests/contrast.mjs`.
 - Для повторения браузерных проверок при запущенном локальном сервере выполнить `npm install --no-save @playwright/test@1.56.1`, затем `npx playwright install --with-deps` и `npx playwright test --config=playwright.config.cjs`.
 - [Журнал автоматических проверок](https://github.com/rmisterbeast-hash/wellbeing-atlas/actions/workflows/quality.yml) содержит результаты для Chromium, Firefox и WebKit. Проверка WebKit в Playwright не подтверждает ручной запуск Safari на устройстве Apple.
-- [Релиз v1.0](https://github.com/rmisterbeast-hash/wellbeing-atlas/releases/tag/v1.0) сохраняет исходную версию от 19 декабря. Последние изменения доступны в ветке `main` и на опубликованном сайте. В [журнале публикаций](https://github.com/rmisterbeast-hash/wellbeing-atlas/actions/workflows/deploy.yml) можно проверить, совпадают ли файлы на GitHub Pages с файлами проекта. Автоматические сборки изображений и снимков сохраняются в артефактах GitHub Actions. Для включения в репозиторий результаты проверяются отдельно.
+- [Релиз 1.0](https://github.com/rmisterbeast-hash/wellbeing-atlas/releases/tag/v1.0) содержит исходный код сайта, данные и скриншоты. [Журнал публикаций](https://github.com/rmisterbeast-hash/wellbeing-atlas/actions/workflows/deploy.yml) показывает результаты сверки файлов сайта с репозиторием.
 
 ## Лицензии и авторы материалов
 
