@@ -144,7 +144,7 @@ export async function initWorldMap(countries, historicalNames = {}){
   svg.setAttribute("viewBox",map.viewBox);
   const frame=document.createDocumentFragment();
   for(const feature of map.features){
-   const path=svgNode("path",{d:feature.d,"fill-rule":"evenodd"});
+   const path=svgNode("path",{"vector-effect":"non-scaling-stroke",d:feature.d,"fill-rule":"evenodd"});
    path.classList.add("world-map__country");
    addRegion(path,feature.key,byName.get(feature.key)?.nameRu || regionNames[feature.name] || "Нет названия");
    frame.append(path);
@@ -154,7 +154,7 @@ export async function initWorldMap(countries, historicalNames = {}){
   if(map.crimea?.key==="Ukraine" && typeof map.crimea.d==="string"){
    const ukrainian=byName.get("Ukraine");
    if(!ukrainian)throw Error("Ukraine is missing in the ratings dataset");
-   crimeaOverlay=svgNode("path",{d:map.crimea.d,"fill-rule":"evenodd"});
+   crimeaOverlay=svgNode("path",{"vector-effect":"non-scaling-stroke",d:map.crimea.d,"fill-rule":"evenodd"});
    crimeaOverlay.classList.add("world-map__country","world-map__crimea");
    crimeaOverlay.dataset.country="Ukraine";
    crimeaOverlay.dataset.geoName=ukrainian.nameRu;
@@ -212,3 +212,4 @@ export async function initWorldMap(countries, historicalNames = {}){
   root.classList.add("world-map--error");
  }
 }
+

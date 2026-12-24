@@ -7,7 +7,7 @@
 .world-map__toolbar .field{min-width:0}
 .world-map__viewport{contain:paint;overflow-x:auto;overflow-y:hidden;background:linear-gradient(170deg,#E9F0ED,#F6F5E9);scrollbar-color:#AAB2A4 transparent;scrollbar-width:thin}
 .world-map__viewport svg{display:block;width:100%;min-width:760px;height:auto}
-.world-map__country{stroke:#FFFEFA;stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;transition:fill .15s,filter .15s;outline:none}
+.world-map__country{stroke:#FFFEFA;stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;transition:fill .15s,filter .15s;outline:none}
 .world-map__country:hover,.world-map__country:focus-visible{filter:brightness(.86) saturate(1.08)}
 .world-map__country--no-data{cursor:help}
 .world-map__legend{display:flex;align-items:center;gap:9px 12px;flex-wrap:wrap;margin:8px 20px 12px;font-size:.79rem;color:#454B61}
