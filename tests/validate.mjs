@@ -101,14 +101,10 @@ const ukraineGeo=geoMap.features.find(f=>f.key==='Ukraine');
 assert.ok(russiaGeo && ukraineGeo,'Russia and Ukraine map layers must exist');
 assert.equal(svgSubpaths(russiaGeo.d).filter(p=>svgContains(p,crimeaX,crimeaY)).length,0,'Crimea must not be in Russia geometry');
 assert.equal(svgSubpaths(ukraineGeo.d).filter(p=>svgContains(p,crimeaX,crimeaY)).length,1,'Crimea must be inside Ukraine geometry');
-console.log('PASS: Crimean peninsula polygon belongs to Ukraine, not Russia');
-
-assert.equal(geoMap.crimea.key,'Ukraine','Crimea dedicated hit overlay is Ukraine');
-assert.equal(geoMap.crimea.name,'Крым — Украина','Crimea overlay has explicit attribution');
-assert.equal(svgSubpaths(geoMap.crimea.d).length,1);
-assert.equal(svgSubpaths(ukraineGeo.d).some(p=>p===geoMap.crimea.d),true,'Crimea overlay must be identical to Ukraine polygon');
-assert.equal(svgSubpaths(russiaGeo.d).some(p=>p===geoMap.crimea.d),false,'Crimea overlay must not be sourced from Russia');
-console.log('PASS: Crimea interactive overlay uses Ukrainian polygon and data');
+assert.equal(geoMap.features.at(-1).key,ukraineGeo.key,'Composite path must receive pointer events');
+assert.equal(geoMap.features.filter(f=>f.key===ukraineGeo.key).length,1);
+assert.equal(geoMap.crimea,undefined,'No duplicate interactive layer');
+console.log('PASS: single composite geometry and correct draw order');
 
 const homePage=readFileSync('index.html','utf8');
 assert.ok(homePage.includes('id="hero-leader-name"'),'Hero must show the leader');

@@ -174,20 +174,21 @@ test('Крым входит в геометрию Украины, а не Рос
 
 test('Крым: точное наведение показывает Украину, без кешированной карты',async({page})=>{
  await page.setViewportSize({width:1280,height:850});
- await page.goto(base+'?check=map-1');
+ await page.goto(base+'?check=map-2');
  await expect(page.locator('#map-status')).toContainText('143 стран');
- const crimea=page.locator('#world-map-markers [data-crimea="Ukraine"]');
- await expect(crimea).toHaveAttribute('data-country','Ukraine');
+ const crimea=page.locator('#world-map-regions path[data-country="Ukraine"]');
+ await expect(crimea).toHaveCount(1);
+ await expect(page.locator('#world-map-svg [data-country="Ukraine"]')).toHaveCount(1);
  await expect(crimea).toHaveAttribute('aria-label',/^Украина,/);
  await expect(crimea).toHaveAttribute('data-score',/^[0-9.]+$/);
  const noStore=await page.evaluate(async()=>{
-  const response=await fetch('./data/world-map.json?v=map-1',{cache:'no-store'});
+  const response=await fetch('./data/world-map.json?v=map-2',{cache:'no-store'});
   const json=await response.json();
-  return {ok:response.ok,meta:json.crimea?.key,revision:response.url};
+  return {ok:response.ok,meta:json.features.at(-1)?.key,revision:response.url};
  });
  expect(noStore.ok).toBe(true);
  expect(noStore.meta).toBe('Ukraine');
- expect(noStore.revision).toContain('map-1');
+ expect(noStore.revision).toContain('map-2');
  // Scroll to map viewport and convert the Crimean peninsula coordinate
  // from SVG user space into a real client pixel for pointer hit testing.
  await page.locator('#world-map-viewport').scrollIntoViewIfNeeded();
@@ -197,12 +198,10 @@ test('Крым: точное наведение показывает Украи�
   const view=pt.matrixTransform(svg.getScreenCTM());
   const elem=document.elementFromPoint(view.x,view.y);
   return {country:elem?.closest('[data-country]')?.dataset.country,
-          crimea:elem?.closest('[data-crimea]')?.dataset.crimea,
           visible:!!elem,x:view.x,y:view.y};
  });
  expect(hit.visible).toBe(true);
  expect(hit.country).toBe('Ukraine');
- expect(hit.crimea).toBe('Ukraine');
  await page.mouse.move(hit.x,hit.y);
  await expect(page.locator('#world-map-tooltip')).toBeVisible();
  await expect(page.locator('#world-map-tooltip-name')).toHaveText('Украина');

@@ -63,7 +63,6 @@ export async function initWorldMap(countries, historicalNames = {}){
  const link=document.getElementById("map-country-link");
  const byName=new Map(countries.map(c=>[c.name,c]));
  const elements=new Map();
- let crimeaOverlay=null;
  let active=null;
  const hideTooltip=()=>{tooltip.hidden=true;};
 
@@ -74,7 +73,6 @@ export async function initWorldMap(countries, historicalNames = {}){
   if(!country)return;
   const item=elements.get(name);
   if(item)item.classList.add("world-map__country--selected");
-  if(crimeaOverlay)crimeaOverlay.classList.toggle("world-map__country--selected",name==="Ukraine");
   setText("map-country-name",country.nameRu||country.name);
   setText("map-country-position","№ "+country.rank+" в рейтинге World Happiness Report 2024");
   setText("map-country-score",formatScore(country.score));
@@ -134,7 +132,7 @@ export async function initWorldMap(countries, historicalNames = {}){
  };
 
  try{
-  const response=await fetch("./data/world-map.json?v=map-1",{cache:"no-store"});
+  const response=await fetch("./data/world-map.json?v=map-2",{cache:"no-store"});
   if(!response.ok)throw Error("HTTP "+response.status);
   const map=await response.json();
   if(!Array.isArray(map.features)||!Array.isArray(map.markers))throw Error("Некорректная геометрия");
@@ -150,32 +148,6 @@ export async function initWorldMap(countries, historicalNames = {}){
    frame.append(path);
   }
   layer.append(frame);
-
-  if(map.crimea?.key==="Ukraine" && typeof map.crimea.d==="string"){
-   const ukrainian=byName.get("Ukraine");
-   if(!ukrainian)throw Error("Ukraine is missing in the ratings dataset");
-   crimeaOverlay=svgNode("path",{"vector-effect":"non-scaling-stroke",d:map.crimea.d,"fill-rule":"evenodd"});
-   crimeaOverlay.classList.add("world-map__country","world-map__crimea");
-   crimeaOverlay.dataset.country="Ukraine";
-   crimeaOverlay.dataset.geoName=ukrainian.nameRu;
-   crimeaOverlay.dataset.crimea="Ukraine";
-   crimeaOverlay.dataset.score=String(ukrainian.score);
-   crimeaOverlay.style.fill=colorFor(ukrainian.score);
-   crimeaOverlay.setAttribute("role","button");
-   crimeaOverlay.setAttribute("tabindex","0");
-   crimeaOverlay.setAttribute("aria-label","Украина, "+formatScore(ukrainian.score)+" из 10; показать данные страны");
-   crimeaOverlay.addEventListener("pointerenter",e=>showTooltip(ukrainian,ukrainian.nameRu,e));
-   crimeaOverlay.addEventListener("pointermove",e=>showTooltip(ukrainian,ukrainian.nameRu,e));
-   crimeaOverlay.addEventListener("pointerleave",hideTooltip);
-   crimeaOverlay.addEventListener("focus",e=>showTooltip(ukrainian,ukrainian.nameRu,e));
-   crimeaOverlay.addEventListener("blur",hideTooltip);
-   crimeaOverlay.addEventListener("click",()=>{setActive("Ukraine");hideTooltip();});
-   crimeaOverlay.addEventListener("keydown",e=>{
-    if(e.key==="Enter"||e.key===" "){e.preventDefault();setActive("Ukraine");hideTooltip();}
-   });
-   // Appended above all other country paths; markers will be appended later.
-   places.append(crimeaOverlay);
-  }
 
   const markerFragment=document.createDocumentFragment();
   for(const point of map.markers){
