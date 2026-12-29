@@ -1,3 +1,4 @@
+// снимки сайта при разной ширине экрана
 const {chromium}=require('@playwright/test');
 const fs=require('fs'),path=require('path');
 const base='http://127.0.0.1:8000/';
