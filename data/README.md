@@ -1,5 +1,7 @@
 # Источники данных и ограничения
 
+Статистика хранится в `countries.json`, `happiness.json` и `ranking.json`. В `world-map.json` находятся контуры и маркеры без оценок стран.
+
 Основной предусмотренный заданием набор: https://www.kaggle.com/datasets/jainaru/world-happiness-report-2024-yearly-updated
 
 Первоначально использованы публичные GitHub-копии двух файлов; **21 октября 2026 года** исходный архив получен напрямую из Kaggle через воспроизводимую проверку GitHub Actions, и обе пары CSV побайтово совпали:
