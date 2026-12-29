@@ -1,3 +1,4 @@
+# проверки сайта и браузерные тесты
 name: Validate WHR website
 on:
   push:
