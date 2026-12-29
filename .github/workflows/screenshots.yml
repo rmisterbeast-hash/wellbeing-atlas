@@ -1,3 +1,4 @@
+# скриншоты шести страниц сайта
 name: Capture verified website screenshots
 on:
   push:
