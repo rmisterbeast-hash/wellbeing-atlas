@@ -1,3 +1,4 @@
+# сравнение копий CSV с оригиналами Kaggle
 """Attempt independent verification against teacher's original Kaggle archive.
 
 This script makes no changes to site data. It downloads the public Kaggle
