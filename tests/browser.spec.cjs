@@ -1,3 +1,4 @@
+// проверка действий пользователя в браузере
 const {test,expect}=require('@playwright/test');
 const base='http://127.0.0.1:8000/';
 test('Главная: реальный рейтинг и переключение',async({page})=>{
