@@ -1,4 +1,4 @@
-/* точечные маркеры небольших стран и территорий */
+/* маркеры небольших стран на карте */
 .world-map__marker{cursor:pointer;stroke:none}
 .world-map__marker:hover .world-map__marker-ring,.world-map__marker:focus-visible .world-map__marker-ring{stroke-width:1.6}
 .world-map__marker-ring{fill:none;stroke:var(--ink);stroke-width:1.6;pointer-events:none}
