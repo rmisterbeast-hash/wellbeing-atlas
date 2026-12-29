@@ -1,3 +1,4 @@
+# исключения Git для локальных файлов
 .DS_Store
 Thumbs.db
 .vscode/
