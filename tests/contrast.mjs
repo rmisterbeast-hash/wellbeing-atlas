@@ -1,3 +1,4 @@
+// проверка контрастности текста и фона
 // WCAG 2.x contrast check for primary content text on actual project palettes.
 // Contrast ratio of normal-sized text should not be below 4.5:1.
 import assert from 'node:assert/strict';
