@@ -1,3 +1,4 @@
+# публикация и проверка сайта на GitHub Pages
 name: Deploy website to GitHub Pages
 on:
   push:
