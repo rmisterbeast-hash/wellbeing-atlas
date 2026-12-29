@@ -1,4 +1,4 @@
-// загрузка и кеширование JSON, выборка по стране и нормирование вкладов
+// загрузка JSON и обработка показателей
 const cache = new Map();
 const paths = { countries:"./data/countries.json", happiness:"./data/happiness.json", ranking:"./data/ranking.json" };
 export async function loadData(key) {
