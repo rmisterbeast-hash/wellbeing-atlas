@@ -1,4 +1,4 @@
-/* меню навигации на телефоне и компьютере */
+/* меню для мобильной и настольной версии */
 .site-header__nav{display:none;gap:7px;flex-basis:100%;width:100%;padding-bottom:15px;flex-direction:column;align-items:stretch}
 .site-header__nav a{display:inline-block;text-decoration:none;padding:7px 13px;border-radius:10px;font-size:.9rem;font-weight:700}
 .site-header__nav a:hover,.site-header__nav a[aria-current="page"]{background:var(--cream)}
