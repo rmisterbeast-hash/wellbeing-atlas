@@ -1,3 +1,4 @@
+# сверка исходных CSV с архивом Kaggle
 name: Compare direct Kaggle source with CSV mirrors
 on:
   pull_request:
