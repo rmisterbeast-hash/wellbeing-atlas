@@ -1,4 +1,4 @@
-/* подключение стилей блоков, общие цвета, сетки и адаптивная вёрстка */
+/* общие стили и адаптивная вёрстка, подключение блоков БЭМ */
 @import url("./blocks/site-header/site-header.css");
 @import url("./blocks/site-header/elements/site-header__nav.css");
 @import url("./blocks/site-header/modifiers/site-header--compact.css");
