@@ -1,3 +1,4 @@
+# сверка результатов Colab с файлами сайта
 """Verify the Google Colab-compatible notebook by rerunning raw-data preparation.
 
 This check uses the documented public mirrors, NOT an unverified Kaggle download.
