@@ -1,3 +1,4 @@
+# подготовка изображений WebP
 name: Generate responsive WebP artwork
 on:
   push:
