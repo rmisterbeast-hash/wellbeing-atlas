@@ -1,4 +1,4 @@
-// отрисовка карты, подсказки и выбор страны
+// отрисовка карты и выбор страны
 import {formatScore,reportCountryUrl} from "./data.js";
 
 const SVG_NS="http://www.w3.org/2000/svg";
