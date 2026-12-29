@@ -1,4 +1,4 @@
-// логика страниц, фильтры каталога, графики, сравнение и калькулятор
+// логика страниц, фильтры, графики и калькулятор
 import {loadData, factorLabels, factorDetails, formatScore, reportCountryUrl, countryLabel, countryAnnualRows, getFactorRange, normalizeContribution} from "./data.js";
 import {$, text, make, makeLink, emptyInto, setStatus, initModal, initNavigation, countryCard, openDetails, openInfo} from "./ui.js";
 import {initWorldMap} from "./world-map.js?v=map-ru-2";
