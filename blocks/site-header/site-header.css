@@ -1,4 +1,4 @@
-/* закреплённая шапка сайта */
+/* закрепление шапки при прокрутке */
 .site-header{position:sticky;top:0;z-index:40;background:rgba(255,254,250,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .site-header__inner{display:flex;align-items:center;justify-content:space-between;min-height:68px;flex-wrap:wrap;gap:24px}
 .site-header__brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Nunito,Arial,sans-serif;font-weight:900;font-size:1.08rem;line-height:1.05;letter-spacing:-.03em}
