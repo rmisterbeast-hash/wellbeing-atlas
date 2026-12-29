@@ -1,3 +1,4 @@
+# подготовка фотографий городов
 """Build licensed city photography WebP assets for the WHR coursework.
 Sources are pinned Wikimedia Commons File pages, authors and CC BY-SA 4.0.
 This script only downloads these three documented files, not arbitrary images.
