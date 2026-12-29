@@ -1,3 +1,4 @@
+# тесты страниц в Chrome, Firefox и Safari
 """Exercise the six pages at exact CSS widths in installed browsers."""
 import os
 from pathlib import Path
