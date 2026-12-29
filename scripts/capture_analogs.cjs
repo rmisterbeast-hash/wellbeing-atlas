@@ -1,3 +1,4 @@
+// снимки страниц сайтов-аналогов
 const {chromium}=require("@playwright/test");
 const fs=require("fs"),path=require("path");
 const sources=[
