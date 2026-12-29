@@ -1,3 +1,4 @@
+// подготовка контуров стран для карты
 // Подготовка составных SVG-контуров. Источники описаны в data/world-map-README.md.
 import {readFileSync,writeFileSync} from "node:fs";
 const filename="data/world-map.json";
