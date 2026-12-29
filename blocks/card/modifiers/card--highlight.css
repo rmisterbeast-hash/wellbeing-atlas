@@ -1,1 +1,2 @@
+/* выделение карточки цветом */
 .card--highlight{background:var(--cream);border-color:transparent}

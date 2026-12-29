@@ -1,3 +1,4 @@
+/* оформление карты, легенды и подсказок */
 .world-map-section{background:#F8F6EC}
 .world-map__intro{max-width:820px;color:#5C6276}
 .world-map__layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:stretch;margin:20px 0}

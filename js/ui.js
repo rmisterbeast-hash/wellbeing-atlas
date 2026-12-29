@@ -1,3 +1,4 @@
+// меню, модальные окна и создание карточек
 import {factorDetails, factorLabels} from "./data.js";
 export const $ = s => document.querySelector(s);
 export const fmtYear = x => String(x);
