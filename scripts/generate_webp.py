@@ -1,3 +1,4 @@
+# преобразование иллюстраций SVG в WebP
 """Prepare responsive WebP copies of original project SVG artwork.
 This script uses original hand-authored SVGs; it does not import third-party photos.
 """
